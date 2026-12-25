@@ -35,10 +35,12 @@ class Files(unittest.TestCase):
     def test_burp(self):
         def b64(raw):
             return base64.b64encode(raw).decode()
+        sent = b64(b"GET /orders/7 HTTP/1.1\r\nHost: a.test\r\nCookie: s=1\r\n\r\n")
+        answer = b64(b'HTTP/1.1 200 OK\r\n\r\n{"id":7}')
         xml = f"""<?xml version="1.0"?><!DOCTYPE items [<!ELEMENT items (item*)>]>
 <items><item><url><![CDATA[https://a.test/orders/7]]></url><method><![CDATA[GET]]></method>
-<request base64="true">{b64(b"GET /orders/7 HTTP/1.1" + b"\r\n" + b"Host: a.test" + b"\r\n" + b"Cookie: s=1" + b"\r\n\r\n")}</request>
-<status>200</status><response base64="true">{b64(b"HTTP/1.1 200 OK" + b"\r\n\r\n" + b'{"id":7}')}</response></item></items>"""
+<request base64="true">{sent}</request>
+<status>200</status><response base64="true">{answer}</response></item></items>"""
         (ex,) = load(self.write(xml), "alice")
         self.assertEqual((ex.method, ex.path, ex.status, ex.response), ("GET", "/orders/7", 200, '{"id":7}'))
         self.assertIn(("Cookie", "s=1"), ex.headers)
