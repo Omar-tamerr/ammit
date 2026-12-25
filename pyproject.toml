@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ammit"
+description = "Replay captured traffic across identities and prove broken access control (IDOR, BOLA, BFLA)."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Omar Tamer" }]
+keywords = ["pentest", "idor", "bola", "bfla", "access-control", "api-security", "bug-bounty"]
+dynamic = ["version"]
+
+[project.urls]
+Homepage = "https://github.com/Omar-tamerr/ammit"
+
+[project.scripts]
+ammit = "ammit.cli:main"
+
+[tool.setuptools]
+packages = ["ammit"]
+
+[tool.setuptools.dynamic]
+version = { attr = "ammit.__version__" }

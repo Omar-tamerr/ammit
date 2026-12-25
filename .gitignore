@@ -1,0 +1,13 @@
+__pycache__/
+*.egg-info/
+build/
+dist/
+.venv/
+
+# Captures and sessions hold live credentials. Never commit them.
+*.har
+*.xml
+*session*.txt
+report/
+report.html
+report.json
